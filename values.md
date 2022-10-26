@@ -91,6 +91,10 @@
       - <a id="properties/config/properties/webhooks/properties/repositories/additionalProperties"></a>**Additional properties** _(string)_
     - <a id="properties/config/properties/webhooks/properties/secret"></a>**`secret`** _(string)_: The secret used to create the WebHook.
     - <a id="properties/config/properties/webhooks/properties/base_url"></a>**`base_url`** _(string)_: The base URL of the shared configuration manager service.
+- <a id="properties/networkPolicy"></a>**`networkPolicy`** _(object)_: Information needed to create the network policy. Cannot contain additional properties.
+  - <a id="properties/networkPolicy/properties/redis"></a>**`redis`** _(object)_: Information about Redis. Cannot contain additional properties.
+    - <a id="properties/networkPolicy/properties/redis/properties/enabled"></a>**`enabled`** _(boolean)_: Enable the network policy for Redis.
+    - <a id="properties/networkPolicy/properties/redis/properties/labels"></a>**`labels`**: Refer to _[#/definitions/labels](#definitions/labels)_.
 - <a id="properties/environment"></a>**`environment`** _(string)_: The the used operators environment (int or prod).
 - <a id="properties/postfix"></a>**`postfix`** _(string)_: Label postfix used to test.
 - <a id="properties/rbac"></a>**`rbac`** _(boolean)_: Generate the RBAC Kubernetes objects.

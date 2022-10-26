@@ -51,3 +51,10 @@ config:
     base_url: https://example.com/
     repositories: {}
     # source: repository
+
+# Information needed to create the network policy
+networkPolicy:
+  # Information about Redis
+  redis:
+    enabled: false
+    labels: {}

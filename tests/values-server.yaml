@@ -12,3 +12,9 @@ server:
     secretStoreRef:
       name: secret-store
       namespace: default
+
+networkPolicy:
+  redis:
+    enabled: true
+    labels:
+      app.kubernetes.io/instance: test-redis
