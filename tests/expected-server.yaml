@@ -41,6 +41,7 @@ spec:
             - 10.0.0.0/8
             - 172.16.0.0/12
             - 192.168.0.0/16
+
 ---
 # Source: mutualize/templates/networkpolicy.yaml
 apiVersion: networking.k8s.io/v1
@@ -94,6 +95,7 @@ spec:
             - 10.0.0.0/8
             - 172.16.0.0/12
             - 192.168.0.0/16
+
 ---
 # Source: mutualize/templates/networkpolicy.yaml
 apiVersion: networking.k8s.io/v1
@@ -147,6 +149,7 @@ spec:
             - 10.0.0.0/8
             - 172.16.0.0/12
             - 192.168.0.0/16
+
 ---
 # Source: mutualize/templates/networkpolicy.yaml
 apiVersion: networking.k8s.io/v1
@@ -168,6 +171,7 @@ spec:
       app.kubernetes.io/component: home
   policyTypes:
     - Egress
+
 ---
 # Source: mutualize/templates/networkpolicy.yaml
 apiVersion: networking.k8s.io/v1
@@ -189,6 +193,7 @@ spec:
       app.kubernetes.io/component: redirect
   policyTypes:
     - Egress
+
 ---
 # Source: mutualize/templates/home-configmap.yaml
 apiVersion: v1
@@ -306,6 +311,8 @@ data:
         </p>
       </body>
     </html>
+
+
 ---
 # Source: mutualize/templates/role.yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -334,6 +341,7 @@ rules:
     - update
     - patch
     - delete
+
 ---
 # Source: mutualize/templates/rolebinding.yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -358,6 +366,7 @@ roleRef:
   kind: Role
   name: test-mutualize
   apiGroup: rbac.authorization.k8s.io
+
 ---
 # Source: mutualize/templates/redirect-config.yaml
 apiVersion: camptocamp.com/v4
@@ -377,6 +386,7 @@ spec:
   configmapName: hosts.yaml
   property: sources
   namespacePrefix: true
+
 ---
 # Source: mutualize/templates/shared-config-config.yaml
 apiVersion: camptocamp.com/v4
@@ -401,6 +411,7 @@ spec:
     name: secret-store
     namespace: default
   externalSecretPrefix: config
+
 ---
 # Source: mutualize/templates/tilecloudchain-config-hosts.yaml
 apiVersion: camptocamp.com/v4
