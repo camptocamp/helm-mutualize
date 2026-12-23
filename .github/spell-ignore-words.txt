@@ -22,3 +22,4 @@ github_repository
 github_access_type
 github
 config
+Redis

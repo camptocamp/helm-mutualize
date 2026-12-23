@@ -506,6 +506,27 @@
         }
       }
     },
+    "networkPolicy": {
+      "type": "object",
+      "description": "Information needed to create the network policy",
+      "additionalProperties": false,
+      "properties": {
+        "redis": {
+          "type": "object",
+          "description": "Information about Redis",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Enable the network policy for Redis"
+            },
+            "labels": {
+              "$ref": "#/definitions/labels"
+            }
+          }
+        }
+      }
+    },
     "environment": {
       "type": "string",
       "description": "The the used operators environment (int or prod)"
