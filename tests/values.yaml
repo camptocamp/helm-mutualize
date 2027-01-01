@@ -129,3 +129,9 @@ config:
     base_url: https://example.com/
     repositories:
       test: camptocamp/demo
+
+networkPolicy:
+  redis:
+    enabled: true
+    labels:
+      app.kubernetes.io/instance: test-redis

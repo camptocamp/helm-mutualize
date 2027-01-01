@@ -1,0 +1,156 @@
+{{- if .Values.server.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "common.fullname" ( dict "root" . "service" .Values.server.sharedConfig ) }}
+  {{- include "common.metadata" ( dict "root" . "service" .Values.server.sharedConfig ) | nindent 2 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "common.selectorLabels" ( dict "root" . "service" .Values.server.sharedConfig ) | nindent 6 }}
+  policyTypes:
+    - Egress
+  egress:
+    # DNS
+    - ports:
+        - port: 53
+          protocol: UDP
+    # Redis
+{{- if .Values.networkPolicy.redis.enabled }}
+    - to:
+        - namespaceSelector: {}
+          podSelector:
+            matchLabels:
+            {{- range $key, $value := .Values.networkPolicy.redis.labels }}
+              {{ $key }}: {{ $value }}
+            {{- end }}
+      ports:
+        - protocol: TCP
+          port: 6379
+{{- end }}
+    # Public IP
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+            - 10.0.0.0/8
+            - 172.16.0.0/12
+            - 192.168.0.0/16
+{{- if .Values.server.print.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "common.fullname" ( dict "root" . "service" .Values.server.print "serviceName" "print" ) }}
+  {{- include "common.metadata" ( dict "root" . "service" .Values.server.print "serviceName" "print" ) | nindent 2 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "common.selectorLabels" ( dict "root" . "service" .Values.server.print "serviceName" "print" ) | nindent 6 }}
+  policyTypes:
+    - Egress
+  egress:
+    # Config
+    - to:
+        - podSelector:
+            matchLabels: {{- include "common.selectorLabels" ( dict "root" . "service" .Values.server.sharedConfig ) | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: http
+    # DB ?
+    # DNS
+    - ports:
+        - port: 53
+          protocol: UDP
+    # Redis (for shared config manager)
+{{- if .Values.networkPolicy.redis.enabled }}
+    - to:
+        - podSelector:
+            matchLabels:
+            {{- range $key, $value := .Values.networkPolicy.redis.labels }}
+              {{ $key }}: {{ $value }}
+            {{- end }}
+      ports:
+        - protocol: TCP
+          port: 6379
+{{- end }}
+    # Public IP
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+            - 10.0.0.0/8
+            - 172.16.0.0/12
+            - 192.168.0.0/16
+{{- end }}
+{{- if .Values.server.tilecloudchain.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "common.fullname" ( dict "root" . "service" .Values.server.tilecloudchain "serviceName" "tilecloudchain" ) }}
+  {{- include "common.metadata" ( dict "root" . "service" .Values.server.tilecloudchain "serviceName" "tilecloudchain" ) | nindent 2 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "common.selectorLabels" ( dict "root" . "service" .Values.server.tilecloudchain "serviceName" "tilecloudchain" ) | nindent 6 }}
+  policyTypes:
+    - Egress
+  egress:
+    # Config
+    - to:
+        - podSelector:
+            matchLabels: {{- include "common.selectorLabels" ( dict "root" . "service" .Values.server.sharedConfig ) | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: http
+    # DB ?
+    # DNS
+    - ports:
+        - port: 53
+          protocol: UDP
+    # Redis
+{{- if .Values.networkPolicy.redis.enabled }}
+    - to:
+        - podSelector:
+            matchLabels:
+            {{- range $key, $value := .Values.networkPolicy.redis.labels }}
+              {{ $key }}: {{ $value }}
+            {{- end }}
+      ports:
+        - protocol: TCP
+          port: 6379
+{{- end }}
+    # Public IP
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+            - 10.0.0.0/8
+            - 172.16.0.0/12
+            - 192.168.0.0/16
+{{- end }}
+{{- if .Values.server.home.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "common.fullname" ( dict "root" . "service" .Values.server.home "serviceName" "home" ) }}
+  {{- include "common.metadata" ( dict "root" . "service" .Values.server.home "serviceName" "home" ) | nindent 2 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "common.selectorLabels" ( dict "root" . "service" .Values.server.home "serviceName" "home" ) | nindent 6 }}
+  policyTypes:
+    - Egress
+{{- end }}
+{{- if .Values.server.redirect.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "common.fullname" ( dict "root" . "service" .Values.server.redirect "serviceName" "redirect" ) }}
+  {{- include "common.metadata" ( dict "root" . "service" .Values.server.redirect "serviceName" "redirect" ) | nindent 2 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "common.selectorLabels" ( dict "root" . "service" .Values.server.redirect "serviceName" "redirect" ) | nindent 6 }}
+  policyTypes:
+    - Egress
+{{- end }}
+{{- end }}
